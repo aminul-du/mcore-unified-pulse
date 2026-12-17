@@ -105,10 +105,10 @@ async fn main() {
     let services = vec![
         ServiceTarget { id: "edge-5176", name: "Edge UI / Dev 5176", track: "Track 0", stack: "Vite / React 19", endpoint: "http://127.0.0.1:5176", public_domain: "localhost:5176" },
         ServiceTarget { id: "edge-5177", name: "Edge UI / Dev 5177", track: "Track 0", stack: "Vite / React 19", endpoint: "http://127.0.0.1:5177", public_domain: "localhost:5177" },
-        ServiceTarget { id: "mcp-gw", name: "Unified MCP Gateway", track: "Track 2", stack: "FastAPI / Python", endpoint: "http://127.0.0.1:8000/health", public_domain: "mcp.mcoreai.com" },
-        ServiceTarget { id: "mem-trust", name: "Memory Trust Engine", track: "Track 2", stack: "Python / pgvector", endpoint: "http://127.0.0.1:8100/health", public_domain: "localhost:8100" },
+        ServiceTarget { id: "mcp-gw", name: "Unified MCP Gateway", track: "Track 2", stack: "FastAPI / Python", endpoint: "http://127.0.0.1:8000/healthz", public_domain: "mcp.mcoreai.com" },
+        ServiceTarget { id: "mem-trust", name: "Memory Trust Engine", track: "Track 2", stack: "Python / pgvector", endpoint: "http://127.0.0.1:8100/healthz", public_domain: "localhost:8100" },
         ServiceTarget { id: "arena-ui", name: "Audio Arena Origin", track: "Track 3", stack: "Python / Pipecat", endpoint: "http://127.0.0.1:18088", public_domain: "arena.mcoreai.com" },
-        ServiceTarget { id: "fastmcp", name: "FastMCP Ingress", track: "Track 2", stack: "Python / MCP", endpoint: "http://127.0.0.1:18089", public_domain: "mcp.mcoreai.com" },
+        ServiceTarget { id: "fastmcp", name: "FastMCP Ingress", track: "Track 2", stack: "Python / MCP", endpoint: "http://127.0.0.1:18089/mcp", public_domain: "mcp.mcoreai.com" },
         ServiceTarget { id: "legacy-pulse", name: "Legacy Pulse (Read-Only)", track: "Track 2", stack: "Uvicorn / PID 554", endpoint: "http://127.0.0.1:18090", public_domain: "pulse.mcoreai.com" },
         ServiceTarget { id: "qdrant", name: "Qdrant Vector Engine", track: "Track 2", stack: "Rust / v1.20.0", endpoint: "http://127.0.0.1:6333/healthz", public_domain: "localhost:6333" },
     ];
@@ -167,7 +167,7 @@ async fn get_overview(State(state): State<Arc<AppState>>) -> Json<OverviewRespon
                 Ok(resp) => {
                     let latency = start.elapsed().as_millis();
                     let code = resp.status();
-                    let online = code.is_success() || code == StatusCode::NOT_FOUND || code == StatusCode::UNAUTHORIZED;
+                    let online = code.is_success() || code == StatusCode::NOT_ACCEPTABLE || code == StatusCode::UNAUTHORIZED;
                     ServiceStatus {
                         id: svc.id.to_string(),
                         name: svc.name.to_string(),
