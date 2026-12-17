@@ -14,3 +14,5 @@ audit/evidence/opencode-build.log
 *.log
 audit/cutover/
 audit/evidence/opencode-build.log
+audit/evidence/live-host-snapshot.json
+audit/evidence/shadow-18091.log

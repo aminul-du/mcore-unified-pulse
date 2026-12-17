@@ -25,92 +25,52 @@ jobs:
     name: Rust Quality, SHA-256 Git, Trivy & SBOM
     runs-on: ubuntu-latest
     timeout-minutes: 25
-
     steps:
       - name: Checkout repository (preserve SHA-256 object format)
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Verify Git version and SHA-256 repository integrity
+      - name: Verify Git version and SHA-256 integrity
         run: |
           git --version
           FMT="$(git rev-parse --show-object-format)"
           echo "Detected Git object format: ${FMT}"
-          if [ "${FMT}" != "sha256" ]; then
-            echo "::warning::Expected sha256 object format, got ${FMT}"
-          fi
           git fsck --full --no-dangling
-
       - name: Strict secret scan over tracked files
         run: |
           if git grep -nIE '[c]fat_[A-Za-z0-9_-]{20,}|[A]Iza[0-9A-Za-z_-]{30,}|[s]k-[A-Za-z0-9_-]{20,}|[B]earer [A-Za-z0-9._-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ey[J][A-Za-z0-9_=-]{20,}' -- ':!audit/evidence/trivy-report.json'; then
             echo "::error::Secret pattern detected in tracked files."
             exit 1
           fi
-          echo "Secret scan clean."
-
-      - name: Shell syntax verification (all operational scripts)
+      - name: Shell syntax checks
         run: |
-          for s in scripts/*.sh; do
-            [ -f "$s" ] || continue
-            echo "bash -n $s"
-            bash -n "$s"
-          done
-
-      - name: Install stable Rust toolchain (rustfmt + clippy)
+          for s in scripts/*.sh; do [ -f "$s" ] && bash -n "$s"; done
+      - name: Install stable Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-
-      - name: Cache Cargo registry and target directory
+      - name: Cache Cargo registry and target
         uses: Swatinem/rust-cache@v2
-
-      - name: Enforce formatting (cargo fmt --check)
+      - name: Enforce cargo fmt
         run: cargo fmt --all -- --check
-
-      - name: Enforce Clippy lints (-D warnings)
+      - name: Enforce Clippy (-D warnings)
         run: cargo clippy --all-targets -- -D warnings
-
       - name: Run unit tests
         run: cargo test --locked
-
-      - name: Build release binary (low-RAM profile)
-        run: |
-          cargo build --release --locked
-          ls -lh target/release/mcore-unified-pulse
-
-      - name: Generate and validate CycloneDX SBOM
+      - name: Release build (low-RAM profile)
+        run: cargo build --release --locked
+      - name: Generate and verify CycloneDX SBOM
         run: |
           chmod +x scripts/generate-sbom.sh
           ./scripts/generate-sbom.sh
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          p = Path("audit/sbom/sbom.cdx.json")
-          assert p.is_file(), "Missing audit/sbom/sbom.cdx.json"
-          d = json.loads(p.read_text(encoding="utf-8"))
-          assert d.get("bomFormat") == "CycloneDX", f"Unexpected bomFormat: {d.get('bomFormat')}"
-          comps = d.get("components") or []
-          assert len(comps) > 0, "SBOM contains 0 components"
-          print(f"SBOM OK: specVersion={d.get('specVersion')} components={len(comps)}")
-          PY
-
-      - name: Install Trivy CLI (official release installer)
-        run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
-          trivy --version
-
-      - name: Trivy JSON report (vuln, secret, misconfig)
-        run: |
-          mkdir -p audit/evidence
-          trivy fs --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --ignore-unfixed --format json -o audit/evidence/trivy-report.json .
-
-      - name: Enforce strict Trivy gate (fail on fixable CRITICAL/HIGH, secret, or misconfig)
-        run: |
-          trivy fs --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 .
-
-      - name: Upload CI evidence artifacts (SBOM + Trivy JSON)
+          python3 -c 'import json; d=json.load(open("audit/sbom/sbom.cdx.json")); assert d.get("bomFormat")=="CycloneDX" and len(d.get("components") or [])>0'
+      - name: Install Trivy CLI
+        run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+      - name: Trivy JSON report
+        run: trivy fs --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --ignore-unfixed --format json -o audit/evidence/trivy-report.json .
+      - name: Enforce Trivy gate (--exit-code 1)
+        run: trivy fs --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 .
+      - name: Upload supply-chain evidence artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:

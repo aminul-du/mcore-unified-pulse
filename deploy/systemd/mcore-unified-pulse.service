@@ -1,22 +1,25 @@
 [Unit]
-Description=MCore Unified Pulse Local Control Plane (127.0.0.1:18090)
-After=network-online.target
+Description=MCore Unified Pulse — Sovereign Live Control Plane (127.0.0.1:18091)
+After=network-online.target mcore-pulse-snapshot.timer
 Wants=network-online.target
 
 [Service]
 Type=simple
+User=mcoreai
+Group=mcoreai
 WorkingDirectory=/srv/mcore/mcore-unified-pulse
+Environment=PULSE_BIND=127.0.0.1:18091
+Environment=PULSE_MODE=active-warm-fallback
+Environment=LEGACY_PULSE_URL=http://127.0.0.1:18090
+Environment=GIT_OPTIONAL_LOCKS=0
 ExecStart=/srv/mcore/mcore-unified-pulse/target/release/mcore-unified-pulse
 Restart=always
 RestartSec=3
-
-# Zero-Surprise Safety Boundaries
+MemoryMax=192M
 NoNewPrivileges=true
-ProtectSystem=strict
 PrivateTmp=true
-ReadOnlyPaths=/root /home /etc /opt /srv
-ReadWritePaths=/srv/mcore/mcore-unified-pulse/audit
-RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ProtectSystem=strict
+ReadOnlyPaths=/etc /opt /srv
 
 [Install]
 WantedBy=multi-user.target
