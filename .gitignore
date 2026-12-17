@@ -16,3 +16,8 @@ audit/cutover/
 audit/evidence/opencode-build.log
 audit/evidence/live-host-snapshot.json
 audit/evidence/shadow-18091.log
+audit/evidence/integrity-manifest.json
+audit/evidence/integrity-status.json
+audit/evidence/autoupgrade-state.json
+audit/evidence/upgrade-history.json
+audit/evidence/ai-skill-status.json

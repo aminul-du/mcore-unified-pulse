@@ -111,6 +111,13 @@ pre.json{background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;overflo
 
       <!-- TAB: OVERVIEW -->
       <section id="tab-overview" class="tab active">
+        <div class="card" id="perm-live-card">
+          <div class="section-head">
+            <h2>Permanence, SHA-256 Integrity, Auto-Upgrade &amp; AI Skills (Live Auto-Sync)</h2>
+            <span class="badge b-navy" id="perm-overall">Loading...</span>
+          </div>
+          <div class="kpis" id="perm-kpis"></div>
+        </div>
         <div class="grid2">
           <div class="card">
             <div class="section-head">
@@ -524,6 +531,42 @@ pre.json{background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;overflo
   const initTab = (location.hash.replace('#','') || 'overview');
   if ($(`tab-${initTab}`)) switchTab(initTab);
   refresh(); loadDiscovery(); loadEvidence(); setIntervalMs(savedMs);
+})();
+</script>
+<script>
+(function(){
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  async function syncPerm(){
+    try{
+      const r = await fetch('/api/live',{cache:'no-store'});
+      if(!r.ok) return;
+      const d = await r.json();
+      const sm = d.snapshot_meta || {};
+      const bp = sm.boot_persistence || {};
+      const ig = sm.integrity || {};
+      const au = sm.autoupgrade || {};
+      const ai = sm.ai_skills || {};
+      const cf = ai.cf_terminal_ai || {};
+      const t82 = ai.terminal_ai_8200 || {};
+      const bootOk = bp.wsl_systemd_true && bp.linger_mcoreai && bp.snapshot_timer_enabled && bp.autoupgrade_timer_enabled && bp.pulse_service_enabled;
+      const ov = document.getElementById('perm-overall');
+      if(ov){
+        const allOk = bootOk && ig.verified === true;
+        ov.className = 'badge ' + (allOk ? 'b-ok' : 'b-warn');
+        ov.textContent = allOk ? 'BOOT + INTEGRITY VERIFIED' : 'CHECK PENDING / WARN';
+      }
+      const box = document.getElementById('perm-kpis');
+      if(!box) return;
+      box.innerHTML = [
+        ['Boot Persistence', bootOk ? 'LOCKED' : 'PARTIAL', `wsl_systemd=${!!bp.wsl_systemd_true} • linger=${!!bp.linger_mcoreai} • timers=${!!bp.snapshot_timer_enabled}/${!!bp.autoupgrade_timer_enabled}`],
+        ['SHA-256 Integrity', ig.verified ? `OK (${ig.matched}/${ig.total})` : (ig.total ? `DRIFT (${(ig.drifted||[]).length})` : 'PENDING'), ig.checked_utc ? ig.checked_utc.slice(11,19)+' UTC' : 'waiting'],
+        ['Auto-Upgrade', au.status || 'IDLE', `${au.local_sha||'-'} → ${au.remote_sha||'-'} (10m timer)`],
+        ['CF Terminal AI', cf.status || 'WAIT', `${cf.method||'none'} • ${cf.ms||0}ms`],
+        ['Terminal AI :8200', t82.code ? `HTTP ${t82.code}` : 'OFFLINE', `${t82.ms||0}ms • skill=${ai.skill_md_valid?'OK':'MISSING'}`]
+      ].map(([l,v,s])=>`<div style="border:1px solid #DCE3EC;border-radius:8px;padding:10px 12px;background:#F8FAFC"><div style="font-size:10.5px;font-weight:700;color:#52647A;text-transform:uppercase">${esc(l)}</div><div style="font-size:15px;font-weight:800;color:#0A1D3B;margin-top:3px">${esc(v)}</div><div style="font-size:11px;color:#52647A;margin-top:2px">${esc(s)}</div></div>`).join('');
+    }catch{}
+  }
+  syncPerm(); setInterval(syncPerm, 10000);
 })();
 </script>
 </body>

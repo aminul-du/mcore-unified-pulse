@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "host": "MCORE-FDR-AIS-001",
+  "skill_path": "skills/mcore-pulse-ops/SKILL.md",
+  "skill_name": "mcore-pulse-ops",
+  "targets": {
+    "cloudflare_cli_ai": {
+      "cli": "cf",
+      "command": "cf ai run @cf/meta/llama-3.1-8b-instruct --body '{\"prompt\":\"...\"}'",
+      "docs": "https://developers.cloudflare.com/workers-ai/get-started/rest-api/"
+    },
+    "cloudflare_workers_ai_rest": {
+      "endpoint": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/run/@cf/meta/llama-3.1-8b-instruct",
+      "required_env_keys": ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"]
+    },
+    "cloudflare_mcp_skills": {
+      "url": "https://mcp.cloudflare.com/mcp",
+      "extension": "skills/list + skill:///"
+    },
+    "mcore_terminal_ai": {
+      "local_url": "http://127.0.0.1:8200",
+      "health_paths": ["/health", "/healthz", "/"]
+    },
+    "mcore_unified_mcp": {
+      "local_url": "http://127.0.0.1:18089/mcp",
+      "public_url": "https://mcp.mcoreai.com/mcp"
+    },
+    "local_coding_agents": ["gemini", "claude", "opencode", "wrangler"]
+  }
+}

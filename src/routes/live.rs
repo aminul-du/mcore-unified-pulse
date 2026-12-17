@@ -854,7 +854,12 @@ fn build_live_payload() -> Value {
             "generated_utc": snap.as_ref().and_then(|s| s.get("generated_utc")).and_then(Value::as_str),
             "tunnel": snap.as_ref().and_then(|s| s.get("tunnel")),
             "yaml_inode_parity": snap.as_ref().and_then(|s| s.get("yaml_inode_parity")),
-            "public_probes": snap.as_ref().and_then(|s| s.get("public_probes"))
+            "public_probes": snap.as_ref().and_then(|s| s.get("public_probes")),
+            "integrity": snap.as_ref().and_then(|s| s.get("integrity")),
+            "autoupgrade": snap.as_ref().and_then(|s| s.get("autoupgrade")),
+            "upgrade_history": snap.as_ref().and_then(|s| s.get("upgrade_history")),
+            "ai_skills": snap.as_ref().and_then(|s| s.get("ai_skills")),
+            "boot_persistence": snap.as_ref().and_then(|s| s.get("boot_persistence"))
         },
         "evidence_summaries": {
             "cutover_result": cutover,
