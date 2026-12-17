@@ -1,0 +1,100 @@
+{
+  "generated_utc": "2026-12-17T03:37:33.599980+00:00",
+  "host": "MCORE-FDR-AIS-001",
+  "systemd_pulse": {
+    "active": "active",
+    "enabled": "enabled",
+    "main_pid": "1935935",
+    "memory_mb": 128.29,
+    "restarts": 0
+  },
+  "yaml_inode_parity": {
+    "mcoreai_inode": 117257,
+    "arena_inode": 1260574,
+    "same_inode": false,
+    "mcoreai_pulse_target": "http://127.0.0.1:18091",
+    "arena_pulse_target": "http://127.0.0.1:18091"
+  },
+  "git_pulse": {
+    "object_format": "sha256",
+    "head": "a7ad02d",
+    "tag_local": "d99daf9e60be09e9c5e65ab8984d3bad7410473e8546bd69ec494a4564346f57",
+    "tag_remote": "d99daf9e60be09e9c5e65ab8984d3bad7410473e8546bd69ec494a4564346f57",
+    "tag_synced": true,
+    "fsck_ok": true
+  },
+  "governance_repos": {
+    "governance": {
+      "branch": "chore/ais-pro-governance",
+      "head": "b3a187c",
+      "dirty": 0,
+      "ahead": "0"
+    },
+    "ais_pro": {
+      "branch": "chore/ais-pro-governance",
+      "head": "b3a187c",
+      "dirty": 0,
+      "ahead": "0"
+    }
+  },
+  "cutover_result": {
+    "verdict": "PASS",
+    "local_18091_p95_ms": 0.68,
+    "public_pulse_p95_ms": 2966.55,
+    "max_memory_mb": 108.88,
+    "endpoints": {
+      "pulse_root": "200",
+      "arena_root": "200",
+      "mcp_public": "406",
+      "console_worker": "200",
+      "legacy_18090": "200",
+      "local_mcp_18089": "406",
+      "discovery_18091": "200",
+      "overview_18091": "200",
+      "evidence_18091": "200"
+    }
+  },
+  "network_map": {
+    "source_config": "/home/mcore-ai-arena/.cloudflared/mcore-ai-plane.yml",
+    "count": 4
+  },
+  "ci_workflow": {
+    "present": true,
+    "has_sha256_check": true,
+    "has_fmt": true,
+    "has_clippy": true,
+    "has_test": true,
+    "has_release_build": true,
+    "has_trivy_exit1": true,
+    "has_sbom_assertion": true,
+    "has_secret_scan": true,
+    "has_continue_on_error": false
+  },
+  "sbom": {
+    "present": true,
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.6",
+    "component_count": 180
+  },
+  "trivy": {
+    "present": true,
+    "vulnerabilities": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "UNKNOWN": 0
+    },
+    "secrets_found": 0,
+    "misconfigs_found": 0
+  },
+  "tools_local": {
+    "rustc": true,
+    "cargo": true,
+    "trivy": true,
+    "syft": true,
+    "cargo-cyclonedx": false
+  },
+  "retire_script_present": true,
+  "phase3_doc_present": true
+}
