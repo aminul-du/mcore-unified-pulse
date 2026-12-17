@@ -1,0 +1,16 @@
+target/
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+audit/evidence/*.tmp
+audit/sbom/*.raw
+*.bak
+*.log
+audit/cutover/
+audit/evidence/opencode-build.log
+*.bak
+*.log
+audit/cutover/
+audit/evidence/opencode-build.log

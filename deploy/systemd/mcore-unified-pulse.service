@@ -1,0 +1,22 @@
+[Unit]
+Description=MCore Unified Pulse Local Control Plane (127.0.0.1:18090)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/mcore/mcore-unified-pulse
+ExecStart=/srv/mcore/mcore-unified-pulse/target/release/mcore-unified-pulse
+Restart=always
+RestartSec=3
+
+# Zero-Surprise Safety Boundaries
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ReadOnlyPaths=/root /home /etc /opt /srv
+ReadWritePaths=/srv/mcore/mcore-unified-pulse/audit
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
