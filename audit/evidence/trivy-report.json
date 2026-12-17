@@ -3,19 +3,10 @@
   "Trivy": {
     "Version": "0.69.3"
   },
-  "ReportID": "01a281c6-20d6-7093-b0d9-aeaae562e059",
-  "CreatedAt": "2026-12-17T08:12:55.126042634+06:00",
-  "ArtifactID": "sha256:a5ef390710f9e0b1ca5907c2ed41ba80200102f154b236c766c44e03d9dbbb06",
+  "ReportID": "01a281fb-b582-7882-961e-adab43d7bb96",
+  "CreatedAt": "2026-12-17T09:11:26.594561764+06:00",
   "ArtifactName": ".",
-  "ArtifactType": "repository",
-  "Metadata": {
-    "RepoURL": "git@github.com:aminul-du/mcore-unified-pulse.git",
-    "Branch": "main",
-    "Commit": "d92f16ff8648f06820589cb2ad4a300de86d370b",
-    "CommitMsg": "chore: untrack local cutover backups and opencode logs",
-    "Author": "Aminul Islam Shamim \u003caminul@aminul-du.com\u003e",
-    "Committer": "Aminul Islam Shamim \u003caminul@aminul-du.com\u003e"
-  },
+  "ArtifactType": "filesystem",
   "Results": [
     {
       "Target": "Cargo.lock",

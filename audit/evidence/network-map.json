@@ -1,0 +1,83 @@
+{
+  "mappings": [
+    {
+      "domain": "arena.mcoreai.com",
+      "cf_proxy_ipv4": [
+        "172.67.171.216",
+        "104.21.39.237"
+      ],
+      "cf_proxy_ipv6": [
+        "2606:4700:3035::ac43:abd8",
+        "2606:4700:3037::6815:27ed"
+      ],
+      "tunnel_id": "391d621e-508e-428d-8a14-452db9e825e8",
+      "tunnel_config": "/home/mcoreai/.cloudflared/mcore-ai-plane.yml",
+      "origin_url": "http://127.0.0.1:18088",
+      "origin_port": "18088",
+      "listener": "LISTEN 0      5           127.0.0.1:18088      0.0.0.0:*",
+      "note": "Public A/AAAA are Cloudflare proxy IPs; origin is strictly local loopback via tunnel."
+    },
+    {
+      "domain": "mcp.mcoreai.com",
+      "cf_proxy_ipv4": [
+        "104.21.39.237",
+        "172.67.171.216"
+      ],
+      "cf_proxy_ipv6": [
+        "2606:4700:3037::6815:27ed",
+        "2606:4700:3035::ac43:abd8"
+      ],
+      "tunnel_id": "391d621e-508e-428d-8a14-452db9e825e8",
+      "tunnel_config": "/home/mcoreai/.cloudflared/mcore-ai-plane.yml",
+      "origin_url": "http://127.0.0.1:18089",
+      "origin_port": "18089",
+      "listener": "LISTEN 0      2048          0.0.0.0:18089      0.0.0.0:*",
+      "note": "Public A/AAAA are Cloudflare proxy IPs; origin is strictly local loopback via tunnel."
+    },
+    {
+      "domain": "pulse.mcoreai.com",
+      "cf_proxy_ipv4": [
+        "104.21.39.237",
+        "172.67.171.216"
+      ],
+      "cf_proxy_ipv6": [
+        "2606:4700:3037::6815:27ed",
+        "2606:4700:3035::ac43:abd8"
+      ],
+      "tunnel_id": "391d621e-508e-428d-8a14-452db9e825e8",
+      "tunnel_config": "/home/mcoreai/.cloudflared/mcore-ai-plane.yml",
+      "origin_url": "http://127.0.0.1:18090",
+      "origin_port": "18090",
+      "listener": "LISTEN 0      2048          0.0.0.0:18090      0.0.0.0:*",
+      "note": "Public A/AAAA are Cloudflare proxy IPs; origin is strictly local loopback via tunnel."
+    },
+    {
+      "domain": "safely.shorbornoai.com",
+      "cf_proxy_ipv4": [
+        "172.67.142.84",
+        "104.21.41.39"
+      ],
+      "cf_proxy_ipv6": [
+        "2606:4700:3030::6815:2927",
+        "2606:4700:3034::ac43:8e54"
+      ],
+      "tunnel_id": "1a04f6ff-c3a8-4f46-bc01-d688c4ef4d4c",
+      "tunnel_config": "/home/mcoreai/.cloudflared/config.yml",
+      "origin_url": "http://127.0.0.1:5176",
+      "origin_port": "5176",
+      "listener": "LISTEN 0      511         127.0.0.1:5176       0.0.0.0:*    users:((\"node-MainThread\",pid=255,fd=22))",
+      "note": "Public A/AAAA are Cloudflare proxy IPs; origin is strictly local loopback via tunnel."
+    },
+    {
+      "domain": "mcoresec.com",
+      "cf_proxy_ipv4": [],
+      "cf_proxy_ipv6": [],
+      "tunnel_id": "1a04f6ff-c3a8-4f46-bc01-d688c4ef4d4c",
+      "tunnel_config": "/home/mcoreai/.cloudflared/config.yml",
+      "origin_url": "http://127.0.0.1:5177",
+      "origin_port": "5177",
+      "listener": "LISTEN 0      511         127.0.0.1:5177       0.0.0.0:*    users:((\"node-MainThread\",pid=648702,fd=24))",
+      "note": "Public A/AAAA are Cloudflare proxy IPs; origin is strictly local loopback via tunnel."
+    }
+  ]
+}

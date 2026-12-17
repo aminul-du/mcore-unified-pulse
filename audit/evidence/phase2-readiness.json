@@ -1,0 +1,10 @@
+{
+  "node_id": "MCORE-FDR-AIS-001",
+  "phase": "phase2-modular-complete",
+  "timestamp_utc": "2026-12-17T03:11:42Z",
+  "shadow_bind": "127.0.0.1:18091",
+  "legacy_18090_http": 200,
+  "cutover_script": "scripts/cutover-18090.sh (approval-gated, dry-run default)",
+  "production_cutover_executed": false,
+  "external_blockers": ["Explicit human approval required before --apply --confirm-cutover on mcore-ai-plane.yml"]
+}

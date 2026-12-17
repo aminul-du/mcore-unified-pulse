@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:1b0aeb5e-8793-4bf4-b82e-be64bd5cdb57",
+  "serialNumber": "urn:uuid:2e856cf0-9f4a-406f-9e29-6bc4c5b39247",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-17T02:12:21+00:00",
+    "timestamp": "2026-12-17T03:11:24+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "97ce8e2c-95de-466a-a966-de2cb8ec8b4c",
+      "bom-ref": "5835a657-2d62-4edf-a940-f5d3ee748f55",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "3a108e62-21c6-4ca2-90ba-0b1d435017f3",
+      "bom-ref": "ee3ccaea-36df-47e3-8cb4-7b78eaea382e",
       "type": "application",
       "name": "Cargo.lock",
       "properties": [
@@ -3093,15 +3093,15 @@
   ],
   "dependencies": [
     {
-      "ref": "3a108e62-21c6-4ca2-90ba-0b1d435017f3",
+      "ref": "5835a657-2d62-4edf-a940-f5d3ee748f55",
       "dependsOn": [
-        "pkg:cargo/mcore-unified-pulse@0.1.0"
+        "ee3ccaea-36df-47e3-8cb4-7b78eaea382e"
       ]
     },
     {
-      "ref": "97ce8e2c-95de-466a-a966-de2cb8ec8b4c",
+      "ref": "ee3ccaea-36df-47e3-8cb4-7b78eaea382e",
       "dependsOn": [
-        "3a108e62-21c6-4ca2-90ba-0b1d435017f3"
+        "pkg:cargo/mcore-unified-pulse@0.1.0"
       ]
     },
     {
