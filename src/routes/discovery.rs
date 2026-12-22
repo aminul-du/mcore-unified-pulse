@@ -48,7 +48,9 @@ pub async fn get_discovery() -> Json<DiscoveryResponse> {
             if ext != "yml" && ext != "yaml" && ext != "json" {
                 continue;
             }
-            let Ok(content) = fs::read_to_string(p) else { continue };
+            let Ok(content) = fs::read_to_string(p) else {
+                continue;
+            };
             let matched: Vec<String> = keys
                 .iter()
                 .filter(|k| content.contains(*k))

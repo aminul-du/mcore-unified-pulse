@@ -12,6 +12,23 @@ use std::{
     time::{Duration, Instant},
 };
 
+async fn get_domains() -> axum::response::Response {
+    use axum::response::IntoResponse;
+    let path = "/opt/mcore/AIS-ENG/domains/master-domain-register.json";
+    match std::fs::read_to_string(path) {
+        Ok(body) => (
+            axum::http::StatusCode::OK,
+            [(axum::http::header::CONTENT_TYPE, "application/json")],
+            body,
+        ).into_response(),
+        Err(e) => (
+            axum::http::StatusCode::INTERNAL_SERVER_ERROR,
+            [(axum::http::header::CONTENT_TYPE, "application/json")],
+            format!("{{\"error\":\"{}\"}}", e),
+        ).into_response(),
+    }
+}
+
 #[tokio::main]
 async fn main() {
     let bind_addr = env::var("PULSE_BIND").unwrap_or_else(|_| "127.0.0.1:18091".to_string());
@@ -106,6 +123,7 @@ async fn main() {
         .route("/api/discovery", get(get_discovery))
         .route("/api/evidence", get(get_evidence))
         .route("/api/live", axum::routing::get(routes::live::handler))
+        .route("/api/domains", axum::routing::get(get_domains))
         .with_state(state);
 
     let addr: SocketAddr = bind_addr.parse().expect("Invalid PULSE_BIND address");

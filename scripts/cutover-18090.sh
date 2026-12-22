@@ -38,29 +38,17 @@ http_code() {
 }
 
 detect_cfg() {
-  local cfg="" pid token prev=""
-  while read -r pid; do
-    [[ -r "/proc/${pid}/cmdline" ]] || continue
-    prev=""
-    while IFS= read -r -d '' token; do
-      if [[ "$prev" == "--config" && -f "$token" && "$token" == *mcore-ai-plane* ]]; then
-        echo "$token"
-        return 0
-      fi
-      if [[ "$token" == --config=*mcore-ai-plane* ]]; then
-        cfg="${token#--config=}"
-        if [[ -f "$cfg" ]]; then
-          echo "$cfg"
-          return 0
-        fi
-      fi
-      prev="$token"
-    done < <(run_priv cat "/proc/${pid}/cmdline" 2>/dev/null || true)
-  done < <(pgrep -x cloudflared 2>/dev/null || true)
-
-  cfg="$(run_priv find /home/mcoreai/.cloudflared /etc/cloudflared /root/.cloudflared /srv/mcore /opt/mcore -maxdepth 4 -type f -name 'mcore-ai-plane*.y*ml' 2>/dev/null | head -n 1 || true)"
-  [[ -n "$cfg" && -f "$cfg" ]] && { echo "$cfg"; return 0; }
-  return 1
+  local live_cfg="/home/mcore-ai-arena/.cloudflared/mcore-ai-plane.yml"
+  local fallback_cfg="/home/mcoreai/.cloudflared/mcore-ai-plane.yml"
+  if sudo -n test -r "$live_cfg" 2>/dev/null || [[ -r "$live_cfg" ]]; then
+    echo "$live_cfg"
+    return 0
+  fi
+  if [[ -r "$fallback_cfg" ]]; then
+    echo "$fallback_cfg"
+    return 0
+  fi
+  echo "$live_cfg"
 }
 
 detect_owner_info() {

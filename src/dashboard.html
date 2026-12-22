@@ -78,6 +78,7 @@ pre.json{background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;overflo
       <a href="#repos" data-tab="repos">Repos & CI Gates <span class="cnt" id="cnt-repos">-</span></a>
       <a href="#security" data-tab="security">SBOM / Trivy / Evidence <span class="cnt" id="cnt-sbom">-</span></a>
       <a href="#discovery" data-tab="discovery">Discovery Metadata <span class="cnt" id="cnt-disc">-</span></a>
+      <a href="#domains" data-tab="domains">Domain Governance <span class="cnt" id="cnt-dom">-</span></a>
     </nav>
     <div class="side-foot">
       <div>Tunnel: <code>391d621e...</code></div>
@@ -567,6 +568,63 @@ pre.json{background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;overflo
     }catch{}
   }
   syncPerm(); setInterval(syncPerm, 10000);
+})();
+</script>
+
+<div id="domains-panel" style="display:none; padding:16px;">
+  <h2>Domain Governance &amp; Zero-Gap Reconciliation</h2>
+  <div id="domains-summary" class="muted"></div>
+  <div id="domains-missing" class="badge b-warn" style="margin:8px 0;"></div>
+  <table id="domains-table" style="width:100%; border-collapse:collapse; margin-top:12px;">
+    <thead>
+      <tr>
+        <th>Domain</th><th>Lifecycle</th><th>CF Zone</th><th>DNS Status</th><th>TLS</th><th>Gaps</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+<script>
+(function () {
+  async function loadDomainGovernance() {
+    try {
+      const res = await fetch('/api/domains', { cache: 'no-store' });
+      const data = await res.json();
+      const entries = data.entries || [];
+      const missing = entries.filter(e =>
+        (e.dns_record_status || '').includes('MISSING') ||
+        (e.unresolved_gaps || []).some(g => g.includes('MISSING_DNS'))
+      );
+      const cnt = document.getElementById('cnt-dom');
+      if (cnt) cnt.textContent = entries.length;
+      const sum = document.getElementById('domains-summary');
+      if (sum) sum.textContent = `Total domains: ${entries.length} | CF zones: ${entries.filter(e => e.cf_zone_present).length} | Missing DNS: ${missing.length}`;
+      const mis = document.getElementById('domains-missing');
+      if (mis) mis.textContent = missing.length ? 'Missing DNS: ' + missing.map(e => e.domain).join(', ') : 'No missing DNS';
+      const tbody = document.querySelector('#domains-table tbody');
+      if (tbody) tbody.innerHTML = entries.map(e => `<tr>
+        <td>${e.domain}</td>
+        <td>${e.lifecycle_status || ''}</td>
+        <td>${e.cf_zone_present ? 'YES' : 'NO'}</td>
+        <td>${e.dns_record_status || ''}</td>
+        <td>${e.tls_status || ''}</td>
+        <td>${(e.unresolved_gaps || []).join('; ')}</td>
+      </tr>`).join('');
+    } catch (err) {
+      console.error('Domain governance load failed', err);
+    }
+  }
+  function showDomainsIfNeeded() {
+    const show = location.hash === '#domains';
+    const panel = document.getElementById('domains-panel');
+    if (panel) panel.style.display = show ? 'block' : 'none';
+    if (show) loadDomainGovernance();
+  }
+  window.addEventListener('hashchange', showDomainsIfNeeded);
+  window.addEventListener('DOMContentLoaded', () => {
+    showDomainsIfNeeded();
+    setInterval(() => { if (location.hash === '#domains') loadDomainGovernance(); }, 5000);
+  });
 })();
 </script>
 </body>

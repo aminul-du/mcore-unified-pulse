@@ -92,7 +92,9 @@ pub async fn get_overview(State(state): State<Arc<AppState>>) -> Json<OverviewRe
                 Ok(resp) => {
                     let latency = start.elapsed().as_millis();
                     let code = resp.status();
-                    let online = code.is_success() || code == StatusCode::NOT_ACCEPTABLE || code == StatusCode::UNAUTHORIZED;
+                    let online = code.is_success()
+                        || code == StatusCode::NOT_ACCEPTABLE
+                        || code == StatusCode::UNAUTHORIZED;
                     ServiceStatus {
                         id: svc.id.to_string(),
                         name: svc.name.to_string(),
@@ -101,7 +103,11 @@ pub async fn get_overview(State(state): State<Arc<AppState>>) -> Json<OverviewRe
                         endpoint: svc.endpoint.to_string(),
                         public_domain: svc.public_domain.to_string(),
                         online,
-                        status_text: format!("{} {}", code.as_u16(), code.canonical_reason().unwrap_or("OK")),
+                        status_text: format!(
+                            "{} {}",
+                            code.as_u16(),
+                            code.canonical_reason().unwrap_or("OK")
+                        ),
                         latency_ms: latency,
                     }
                 }
@@ -123,9 +129,22 @@ pub async fn get_overview(State(state): State<Arc<AppState>>) -> Json<OverviewRe
     let results = join_all(futures).await;
     let total_count = results.len();
     let online_count = results.iter().filter(|r| r.online).count();
-    let sum_latency: u128 = results.iter().filter(|r| r.online).map(|r| r.latency_ms).sum();
-    let avg_latency_ms = if online_count > 0 { sum_latency / online_count as u128 } else { 0 };
-    let legacy_pulse_reachable = state.client.get(&state.legacy_pulse_url).send().await.is_ok();
+    let sum_latency: u128 = results
+        .iter()
+        .filter(|r| r.online)
+        .map(|r| r.latency_ms)
+        .sum();
+    let avg_latency_ms = if online_count > 0 {
+        sum_latency / online_count as u128
+    } else {
+        0
+    };
+    let legacy_pulse_reachable = state
+        .client
+        .get(&state.legacy_pulse_url)
+        .send()
+        .await
+        .is_ok();
     let (load_avg, mem_summary) = read_linux_telemetry();
 
     Json(OverviewResponse {
@@ -151,13 +170,25 @@ fn read_linux_telemetry() -> (String, String) {
             let mut avail = 0u64;
             for l in s.lines() {
                 if l.starts_with("MemTotal:") {
-                    total = l.split_whitespace().nth(1).and_then(|v| v.parse().ok()).unwrap_or(0);
+                    total = l
+                        .split_whitespace()
+                        .nth(1)
+                        .and_then(|v| v.parse().ok())
+                        .unwrap_or(0);
                 } else if l.starts_with("MemAvailable:") {
-                    avail = l.split_whitespace().nth(1).and_then(|v| v.parse().ok()).unwrap_or(0);
+                    avail = l
+                        .split_whitespace()
+                        .nth(1)
+                        .and_then(|v| v.parse().ok())
+                        .unwrap_or(0);
                 }
             }
             if total > 0 {
-                format!("{:.1} / {:.1} GB", (total.saturating_sub(avail)) as f64 / 1_048_576.0, total as f64 / 1_048_576.0)
+                format!(
+                    "{:.1} / {:.1} GB",
+                    (total.saturating_sub(avail)) as f64 / 1_048_576.0,
+                    total as f64 / 1_048_576.0
+                )
             } else {
                 "N/A".to_string()
             }
