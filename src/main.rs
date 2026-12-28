@@ -20,12 +20,14 @@ async fn get_domains() -> axum::response::Response {
             axum::http::StatusCode::OK,
             [(axum::http::header::CONTENT_TYPE, "application/json")],
             body,
-        ).into_response(),
+        )
+            .into_response(),
         Err(e) => (
             axum::http::StatusCode::INTERNAL_SERVER_ERROR,
             [(axum::http::header::CONTENT_TYPE, "application/json")],
             format!("{{\"error\":\"{}\"}}", e),
-        ).into_response(),
+        )
+            .into_response(),
     }
 }
 

@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-28T23:40:25.980672+00:00",
+  "git_head": "46a605de305d41407d6aa33d7975e61875294aaea6a048a2afcf03ecf9235763",
+  "active_bind": "127.0.0.1:18091",
+  "legacy_18090_retired": true,
+  "ingest_source_url": "http://127.0.0.1:18091/api/overview",
+  "ingest_http_status": 200,
+  "compliance_scope": "local-verified-controls-only (cloud/vendor attestations inherited separately)"
+}

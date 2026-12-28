@@ -1,0 +1,65 @@
+name: SOIC Pulse CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+  security-events: write
+  attestations: write
+
+jobs:
+  rust-and-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Format & Clippy
+        run: |
+          cargo fmt --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+
+  build-sbom-sign:
+    needs: rust-and-security
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Release Build
+        run: cargo build --release --locked
+      - name: Generate SBOM (Syft)
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: sbom-pulse.spdx.json
+      - name: Sign Binary (Cosign OIDC)
+        env:
+          COSIGN_EXPERIMENTAL: "true"
+        run: |
+          cosign sign-blob --yes --output-signature target/release/mcore-unified-pulse.sig \
+            --output-certificate target/release/mcore-unified-pulse.pem \
+            target/release/mcore-unified-pulse
+      - name: Upload Evidence Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: pulse-evidence-${{ github.sha }}
+          path: |
+            sbom-pulse.spdx.json
+            target/release/mcore-unified-pulse.sig
+            target/release/mcore-unified-pulse.pem
+            audit/evidence/cutover-18090-result.json
+          retention-days: 90

@@ -1,0 +1,11 @@
+stages:
+  - verify
+
+rust_verify:
+  stage: verify
+  image: rust:latest
+  script:
+    - rustup component add rustfmt clippy
+    - cargo fmt --check
+    - cargo clippy --workspace --all-targets --locked -- -D warnings
+    - cargo check --workspace --all-targets --locked
