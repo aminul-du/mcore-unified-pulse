@@ -1,14 +1,14 @@
 {
   "menu": "localTrust",
   "mode": "auto-discovered-live",
-  "generated_utc": "2026-12-29T00:53:18.156132+00:00",
+  "generated_utc": "2026-12-29T01:26:29.359745+00:00",
   "host": {
     "node": "MCORE-FDR-AIS-001",
     "kernel": "6.18.58.1-microsoft-standard-WSL2",
     "loadavg": [
-      28.087890625,
-      24.77490234375,
-      25.1123046875
+      12.04638671875,
+      36.61962890625,
+      32.21826171875
     ],
     "listeners": [
       {
@@ -284,20 +284,20 @@
         "url": "http://127.0.0.1:18091/api/overview",
         "up": true,
         "status": 200,
-        "latency_ms": 16.0
+        "latency_ms": 22.1
       },
       "prometheus": {
         "url": "http://127.0.0.1:9090/-/healthy",
         "up": false,
         "status": 0,
-        "latency_ms": 0.3,
+        "latency_ms": 0.4,
         "error": "URLError"
       },
       "grafana": {
         "url": "http://127.0.0.1:3000/api/health",
         "up": false,
         "status": 0,
-        "latency_ms": 23.5,
+        "latency_ms": 14.4,
         "error": "HTTPError"
       }
     },
@@ -330,8 +330,8 @@
         3,
         3
       ],
-      "mean": 22.8009,
-      "frobenius_norm": 242.6227
+      "mean": 23.3014,
+      "frobenius_norm": 244.4804
     },
     "compliance_boundary": "local-verified-controls-only (cloud/vendor attestations inherited separately)"
   }
