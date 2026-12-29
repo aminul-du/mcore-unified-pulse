@@ -1,0 +1,338 @@
+{
+  "menu": "localTrust",
+  "mode": "auto-discovered-live",
+  "generated_utc": "2026-12-29T00:53:18.156132+00:00",
+  "host": {
+    "node": "MCORE-FDR-AIS-001",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "loadavg": [
+      28.087890625,
+      24.77490234375,
+      25.1123046875
+    ],
+    "listeners": [
+      {
+        "bind": "127.0.0.53%lo:53",
+        "port": 53
+      },
+      {
+        "bind": "0.0.0.0:18802",
+        "port": 18802
+      },
+      {
+        "bind": "0.0.0.0:18801",
+        "port": 18801
+      },
+      {
+        "bind": "127.0.0.1:8200",
+        "port": 8200
+      },
+      {
+        "bind": "127.0.0.1:4222",
+        "port": 4222
+      },
+      {
+        "bind": "0.0.0.0:6334",
+        "port": 6334
+      },
+      {
+        "bind": "0.0.0.0:6333",
+        "port": 6333
+      },
+      {
+        "bind": "10.255.255.254:53",
+        "port": 53
+      },
+      {
+        "bind": "127.0.0.54:53",
+        "port": 53
+      },
+      {
+        "bind": "127.0.0.1:18091",
+        "port": 18091
+      },
+      {
+        "bind": "127.0.0.1:18088",
+        "port": 18088
+      },
+      {
+        "bind": "127.0.0.1:18080",
+        "port": 18080
+      },
+      {
+        "bind": "127.0.1.21:8101",
+        "port": 8101
+      },
+      {
+        "bind": "0.0.0.0:8081",
+        "port": 8081
+      },
+      {
+        "bind": "0.0.0.0:8080",
+        "port": 8080
+      },
+      {
+        "bind": "0.0.0.0:8090",
+        "port": 8090
+      },
+      {
+        "bind": "127.0.0.1:18191",
+        "port": 18191
+      },
+      {
+        "bind": "127.0.0.1:18192",
+        "port": 18192
+      },
+      {
+        "bind": "127.0.0.1:18288",
+        "port": 18288
+      },
+      {
+        "bind": "127.0.0.1:34731",
+        "port": 34731
+      },
+      {
+        "bind": "127.0.0.1:18413",
+        "port": 18413
+      },
+      {
+        "bind": "127.0.0.1:18412",
+        "port": 18412
+      },
+      {
+        "bind": "127.0.0.1:18411",
+        "port": 18411
+      },
+      {
+        "bind": "127.0.0.1:5177",
+        "port": 5177
+      },
+      {
+        "bind": "127.0.0.1:5176",
+        "port": 5176
+      },
+      {
+        "bind": "127.0.0.1:5432",
+        "port": 5432
+      },
+      {
+        "bind": "127.0.0.1:19083",
+        "port": 19083
+      },
+      {
+        "bind": "127.0.0.1:19082",
+        "port": 19082
+      },
+      {
+        "bind": "127.0.0.1:19081",
+        "port": 19081
+      },
+      {
+        "bind": "127.0.0.1:19080",
+        "port": 19080
+      },
+      {
+        "bind": "127.0.1.24:8104",
+        "port": 8104
+      },
+      {
+        "bind": "127.0.0.1:3001",
+        "port": 3001
+      },
+      {
+        "bind": "127.0.0.1:3020",
+        "port": 3020
+      },
+      {
+        "bind": "127.0.1.23:8103",
+        "port": 8103
+      },
+      {
+        "bind": "0.0.0.0:22",
+        "port": 22
+      },
+      {
+        "bind": "127.0.0.1:18899",
+        "port": 18899
+      },
+      {
+        "bind": "127.0.1.22:8102",
+        "port": 8102
+      },
+      {
+        "bind": "127.0.0.1:7860",
+        "port": 7860
+      },
+      {
+        "bind": "127.0.1.26:8106",
+        "port": 8106
+      },
+      {
+        "bind": "127.0.0.1:20243",
+        "port": 20243
+      },
+      {
+        "bind": "127.0.0.1:20242",
+        "port": 20242
+      },
+      {
+        "bind": "127.0.0.1:20241",
+        "port": 20241
+      },
+      {
+        "bind": "127.0.1.28:8108",
+        "port": 8108
+      },
+      {
+        "bind": "127.0.0.1:8000",
+        "port": 8000
+      },
+      {
+        "bind": "127.0.0.1:8100",
+        "port": 8100
+      },
+      {
+        "bind": "127.0.1.30:8110",
+        "port": 8110
+      },
+      {
+        "bind": "0.0.0.0:18089",
+        "port": 18089
+      },
+      {
+        "bind": "127.0.1.29:8109",
+        "port": 8109
+      },
+      {
+        "bind": "127.0.1.25:8105",
+        "port": 8105
+      },
+      {
+        "bind": "127.0.1.27:8107",
+        "port": 8107
+      },
+      {
+        "bind": "*:3000",
+        "port": 3000
+      },
+      {
+        "bind": "*:20244",
+        "port": 20244
+      },
+      {
+        "bind": "[::]:8081",
+        "port": 8081
+      },
+      {
+        "bind": "[::]:8080",
+        "port": 8080
+      },
+      {
+        "bind": "*:7881",
+        "port": 7881
+      },
+      {
+        "bind": "*:7880",
+        "port": 7880
+      },
+      {
+        "bind": "[::]:22",
+        "port": 22
+      }
+    ]
+  },
+  "startups": {
+    "system_running_count": 35,
+    "system_units_sample": [
+      "ais-pmsa.service",
+      "cloudflared.service",
+      "containerd.service",
+      "cron.service",
+      "dbus.service",
+      "docker.service",
+      "getty@tty1.service",
+      "mcore-aisec-ui-5177.service",
+      "mcore-trust-engine-5176.service",
+      "mcore-unified-pulse.service",
+      "mcore-voice-console.service",
+      "mcore-workspace-360-backend.service",
+      "mcore-workspace-360-frontend.service",
+      "mcore@kotli-engine.service",
+      "mcoresec-api.service",
+      "mcoresec-mte.service",
+      "pmsa-quic-spoke.service",
+      "pmsa-trust-api.service",
+      "postgresql@17-main.service",
+      "qdrant.service",
+      "shorborno-agent.service",
+      "shorborno-token.service",
+      "shorbornoai-com-web.service",
+      "shorbornoai-live-api.service",
+      "shorbornoai-live-voice.service"
+    ],
+    "user_units_count": 1,
+    "user_units_sample": [
+      "\u25cf"
+    ],
+    "user_timers": [
+      "-"
+    ]
+  },
+  "observability": {
+    "probes": {
+      "pulse_18091_overview": {
+        "url": "http://127.0.0.1:18091/api/overview",
+        "up": true,
+        "status": 200,
+        "latency_ms": 16.0
+      },
+      "prometheus": {
+        "url": "http://127.0.0.1:9090/-/healthy",
+        "up": false,
+        "status": 0,
+        "latency_ms": 0.3,
+        "error": "URLError"
+      },
+      "grafana": {
+        "url": "http://127.0.0.1:3000/api/health",
+        "up": false,
+        "status": 0,
+        "latency_ms": 23.5,
+        "error": "HTTPError"
+      }
+    },
+    "logs_engine": "journalctl-live",
+    "recent_user_error_count": 17,
+    "recent_user_errors_sample": [
+      "2026-12-29T05:15:44+06:00 MCORE-FDR-AIS-001 systemd[352]: Failed to start mcore-pulse-health-ingest.service - MCORE Pulse Healthcheck Overview Snapshot Service.",
+      "2026-12-29T05:15:44+06:00 MCORE-FDR-AIS-001 systemd[352]: Failed to start mcore-pulse-health-ingest.service - MCORE Pulse Healthcheck Overview Snapshot Service.",
+      "2026-12-29T05:15:44+06:00 MCORE-FDR-AIS-001 systemd[352]: Failed to start mcore-pulse-health-ingest.service - MCORE Pulse Healthcheck Overview Snapshot Service.",
+      "2026-12-29T05:16:30+06:00 MCORE-FDR-AIS-001 systemd[352]: Failed to start mcore-pulse-health-ingest.service - MCORE Pulse Healthcheck Overview Snapshot Service.",
+      "2026-12-29T05:19:46+06:00 MCORE-FDR-AIS-001 systemd[352]: Failed to start mcore-pulse-health-ingest.service - MCORE Pulse Healthcheck Overview Snapshot Service."
+    ],
+    "tql_matrix": [
+      "filter $m.port in [53, 18802, 18801, 8200, 4222, 6334, 6333, 53, 53, 18091, 18088, 18080, 8101, 8081, 8080, 8090, 18191, 18192, 18288, 34731, 18413, 18412, 18411, 5177, 5176, 5432, 19083, 19082, 19081, 19080, 8104, 3001, 3020, 8103, 22, 18899, 8102, 7860, 8106, 20243, 20242, 20241, 8108, 8000, 8100, 8110, 18089, 8109, 8105, 8107, 3000, 20244, 8081, 8080, 7881, 7880, 22] | stats count() by port",
+      "filter $m.errors >= 17 | top 10 unit",
+      "filter $m.status >= 500 | stats avg(latency_ms) by route"
+    ],
+    "webhook": {
+      "configured": false,
+      "signing": "hmac-sha256",
+      "auto_layout_book": "dynamic"
+    }
+  },
+  "diagnostics": {
+    "numpy_3d_matrix": {
+      "engine": "numpy",
+      "version": "2.5.5",
+      "shape": [
+        3,
+        3,
+        3
+      ],
+      "mean": 22.8009,
+      "frobenius_norm": 242.6227
+    },
+    "compliance_boundary": "local-verified-controls-only (cloud/vendor attestations inherited separately)"
+  }
+}

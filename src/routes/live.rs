@@ -867,6 +867,25 @@ fn build_live_payload() -> Value {
         }
     })
 }
+pub async fn local_trust() -> axum::response::Response {
+    use axum::response::IntoResponse;
+    let path = std::path::Path::new(
+        "/srv/mcore/mcore-unified-pulse/audit/evidence/local-trust-snapshot.json",
+    );
+    match std::fs::read_to_string(path) {
+        Ok(body) => (
+            [(axum::http::header::CONTENT_TYPE, "application/json")],
+            body,
+        )
+            .into_response(),
+        Err(e) => (
+            axum::http::StatusCode::SERVICE_UNAVAILABLE,
+            [(axum::http::header::CONTENT_TYPE, "application/json")],
+            format!("{{\"error\":\"{}\"}}", e),
+        )
+            .into_response(),
+    }
+}
 
 #[cfg(test)]
 mod tests {

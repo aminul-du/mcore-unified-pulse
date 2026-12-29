@@ -627,5 +627,47 @@ pre.json{background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;overflo
   });
 })();
 </script>
+
+<!-- localTrust panel (auto-injected) -->
+<section id="panel-localtrust" data-tab="localTrust" style="display:none;padding:16px;border:1px solid #2b3548;border-radius:8px;margin-top:12px;">
+  <h3>localTrust — Deep Monitoring, TQL Matrix &amp; 3D Diagnostics</h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+    <button type="button" onclick="loadLocalTrust()">Refresh Snapshot</button>
+    <button type="button" onclick="copyWebhookProbe()">Copy HMAC Webhook Probe</button>
+  </div>
+  <pre id="localtrust-json" style="white-space:pre-wrap;font-size:12px;max-height:360px;overflow:auto;">Loading /api/local-trust...</pre>
+</section>
+<script>
+async function loadLocalTrust() {
+  const el = document.getElementById('localtrust-json');
+  if (!el) return;
+  try {
+    const r = await fetch('/api/local-trust', { cache: 'no-store' });
+    const d = await r.json();
+    el.textContent = JSON.stringify(d, null, 2);
+  } catch (e) {
+    el.textContent = 'localTrust fetch error: ' + e;
+  }
+}
+function copyWebhookProbe() {
+  const payload = JSON.stringify({ source: 'pulse.mcoreai.com', menu: 'localTrust', mode: 'hmac-sha256-ready' });
+  navigator.clipboard?.writeText(payload).catch(() => {});
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('nav, .tabs, .nav-tabs, [role="tablist"]');
+  if (nav && !nav.querySelector('[data-tab-btn="localTrust"]')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'localTrust';
+    btn.dataset.tabBtn = 'localTrust';
+    btn.onclick = () => {
+      document.querySelectorAll('[data-tab]').forEach(p => p.style.display = (p.dataset.tab === 'localTrust' ? 'block' : 'none'));
+      loadLocalTrust();
+    };
+    nav.appendChild(btn);
+  }
+});
+</script>
+
 </body>
 </html>

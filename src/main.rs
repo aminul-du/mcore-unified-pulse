@@ -122,6 +122,10 @@ async fn main() {
         .route("/", get(ui::serve_dashboard))
         .route("/health", get(get_health))
         .route("/api/overview", get(get_overview))
+        .route(
+            "/api/local-trust",
+            axum::routing::get(routes::live::local_trust),
+        )
         .route("/api/discovery", get(get_discovery))
         .route("/api/evidence", get(get_evidence))
         .route("/api/live", axum::routing::get(routes::live::handler))
